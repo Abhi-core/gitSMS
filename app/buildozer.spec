@@ -6,7 +6,7 @@
 [app]
 
 # (str) Title of your application
-title = OpenSMS
+title = gitSMS
 
 # (str) Package name
 package.name = opensms

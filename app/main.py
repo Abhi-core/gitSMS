@@ -284,7 +284,7 @@ class OpenSmsApp(MDApp):
             argument = os.environ.get('PYTHON_SERVICE_ARGUMENT', '')
             print(f"PYTHON_SERVICE_ARGUMENT: {argument}")
             #service.start(mActivity, argument)
-            service.start(mActivity, 'icon', 'OpenSMS API', 'Service Running' , argument)
+            service.start(mActivity, 'icon', 'gitSMS API', 'Service Running' , argument)
         self.service_stat = True
 
     def stop_service(self):
@@ -919,7 +919,7 @@ class OpenSmsApp(MDApp):
             power_manager = cast(PowerManager, activity.getSystemService(Context.POWER_SERVICE))
             # Create wakelock (use PowerManager.FULL_WAKE_LOCK for full wakelock)
             self.wake_lock = power_manager.newWakeLock(
-                PowerManager.FULL_WAKE_LOCK, "OpenSmsApp::WakeLockTag"
+                PowerManager.FULL_WAKE_LOCK, "gitSMS::WakeLockTag"
             )
             self.wake_lock.acquire()
             print("WakeLock acquired")

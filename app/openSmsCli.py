@@ -1,4 +1,4 @@
-""" OpenSMS - CLI: Only works on Desktop platforms """
+""" gitSMS - CLI: Only works on Desktop platforms """
 
 import os
 os.environ["KIVY_NO_ARGS"] = "1" # don't use kivy args
@@ -67,7 +67,7 @@ def start_background(serial, baud, host, port):
         kwargs["start_new_session"] = True
 
     process = subprocess.Popen(cmd, **kwargs)
-    print(f"OpenSMS started in background. PID: {process.pid}")
+    print(f"gitSMS started in background. PID: {process.pid}")
 
 # classes
 
@@ -105,22 +105,22 @@ class OpenSmsCliCls:
         print(f"\nAPI Key: {api_key}\n")
 
     def command_loop(self):
-        print("\nOpenSMS CLI is running.")
+        print("\ngitSMS CLI is running.")
         print("Available commands: newkey, status, help, quit\n")
         help_cmd = """
         Available commands:
           newkey   - Replace this phone's API key
           status   - Show service status
           help     - Show available commands
-          quit     - Stop OpenSMS
+          quit     - Stop gitSMS
         """
 
         while True:
             try:
-                cmd = input("OpenSMS> ").strip().lower()
+                cmd = input("gitSMS> ").strip().lower()
 
                 if cmd in ("quit", "exit"):
-                    print("Stopping OpenSMS...")
+                    print("Stopping gitSMS...")
                     break
 
                 elif cmd == "newkey":
@@ -143,10 +143,10 @@ class OpenSmsCliCls:
             except KeyboardInterrupt:
                 break
         self.stop_api_server()
-        print("OpenSMS stopped.")
+        print("gitSMS stopped.")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="OpenSMS CLI")
+    parser = argparse.ArgumentParser(description="gitSMS CLI")
     parser.add_argument(
         '--serial',
         type=str,
@@ -214,13 +214,13 @@ if __name__ == "__main__":
         signal.signal(signal.SIGINT, shutdown_handler)
 
         try:
-            print("OpenSMS service running...")
+            print("gitSMS service running...")
             stop_event.wait()
 
         finally:
-            print("Stopping OpenSMS...")
+            print("Stopping gitSMS...")
             sms_mgr.stop_api_server()
-            print("OpenSMS stopped.")
+            print("gitSMS stopped.")
 
     elif args.command == "interactive":
         # interactive operations

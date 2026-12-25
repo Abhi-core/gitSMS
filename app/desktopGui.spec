@@ -40,7 +40,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='OpenSmsApp',
+    name='gitSMS',
     icon='data/images/desktop.ico',
     debug=False,
     bootloader_ignore_signals=False,

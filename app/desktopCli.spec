@@ -29,7 +29,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='openSmsCli',
+    name='gitSmsCli',
     icon='data/images/desktop.ico',
     debug=False,
     bootloader_ignore_signals=False,
