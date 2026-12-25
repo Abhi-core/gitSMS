@@ -65,13 +65,20 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-buildozer-
 
-      - name: Pre-seed Android build-tools for Buildozer
+      - name: Pre-seed Android SDK and build-tools for Buildozer
         run: |
-          mkdir -p "$HOME/.buildozer/android/platform/android-sdk"
-          if [ -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" ]; then
-            ln -sfn "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" "$HOME/.buildozer/android/platform/android-sdk/build-tools"
+          SDK_SRC="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK_DST="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_DST"
+          for dir in build-tools platform-tools platforms licenses cmdline-tools; do
+            if [ -d "$SDK_SRC/$dir" ]; then
+              ln -sfn "$SDK_SRC/$dir" "$SDK_DST/$dir"
+            fi
+          done
+          if [ -d "$SDK_SRC/cmdline-tools/latest" ]; then
+            ln -sfn "$SDK_SRC/cmdline-tools/latest" "$SDK_DST/tools"
           fi
-          ls -la "$HOME/.buildozer/android/platform/android-sdk/build-tools" || true
+          ls -la "$SDK_DST" "$SDK_DST/tools/bin/sdkmanager" "$SDK_DST/build-tools" || true
 
       - name: Build Android Debug APK
         working-directory: ./app
