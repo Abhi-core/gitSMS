@@ -39,11 +39,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            aidl git zip unzip autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev \
-            libtinfo6 cmake libffi-dev libssl-dev \
-            automake autopoint gettext patchelf \
-            libcairo2-dev libjpeg-dev
+            aidl ant autoconf automake ccache cmake g++ gcc git \
+            lbzip2 libffi-dev libjpeg-dev libltdl-dev libssl-dev \
+            libtool libtool-bin m4 make libcairo2-dev \
+            libncurses5-dev libncursesw5-dev libtinfo6 \
+            patch patchelf pkg-config unzip wget zip \
+            zlib1g-dev autopoint gettext
 
       - name: Setup Rust (for pydantic-core)
         run: |
@@ -82,6 +83,8 @@ jobs:
 
       - name: Build Android Debug APK
         working-directory: ./app
+        env:
+          ACLOCAL_PATH: /usr/share/aclocal
         run: |
           buildozer -v android debug
 
