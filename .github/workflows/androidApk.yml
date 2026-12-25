@@ -58,15 +58,25 @@ jobs:
       - name: Cache Buildozer directory
         uses: actions/cache@v4
         with:
-          path: app/.buildozer
+          path: |
+            ~/.buildozer
+            app/.buildozer
           key: ${{ runner.os }}-buildozer-${{ hashFiles('app/buildozer.spec') }}
           restore-keys: |
             ${{ runner.os }}-buildozer-
 
+      - name: Pre-seed Android build-tools for Buildozer
+        run: |
+          mkdir -p "$HOME/.buildozer/android/platform/android-sdk"
+          if [ -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" ]; then
+            ln -sfn "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" "$HOME/.buildozer/android/platform/android-sdk/build-tools"
+          fi
+          ls -la "$HOME/.buildozer/android/platform/android-sdk/build-tools" || true
+
       - name: Build Android Debug APK
         working-directory: ./app
         run: |
-          yes | buildozer -v android debug
+          buildozer -v android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
